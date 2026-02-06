@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Compass</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Task Compass</p>
+          <h1>Plan what to do and what to avoid.</h1>
+          <p class="subtitle">
+            Capture a task, time, what to do, what not to do, how urgent it is, and an
+            image for context. Your list stays on this device so you can update it later.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-title">Emergency scale</p>
+          <div class="legend">
+            <span class="legend-item low">Low</span>
+            <span class="legend-item medium">Medium</span>
+            <span class="legend-item high">High</span>
+          </div>
+          <p class="hero-note">Use the scale to decide which task needs attention first.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="panel">
+          <h2>Add a task</h2>
+          <form id="task-form" autocomplete="off">
+            <label>
+              Task name
+              <input type="text" name="title" placeholder="e.g. Finish client report" required />
+            </label>
+
+            <label>
+              Time / deadline
+              <input type="datetime-local" name="time" required />
+            </label>
+
+            <label>
+              What to do
+              <textarea name="todo" rows="3" placeholder="Key steps to complete" required></textarea>
+            </label>
+
+            <label>
+              What not to do
+              <textarea
+                name="notTodo"
+                rows="3"
+                placeholder="Anything to avoid, blockers, or distractions"
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              Emergency level
+              <select name="emergency" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label>
+              Add an image
+              <input type="file" name="image" accept="image/*" />
+            </label>
+
+            <button type="submit">Save task</button>
+          </form>
+          <p class="panel-note">
+            Tip: Images are stored locally in your browser so you can update tasks later.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Your tasks</h2>
+            <button class="ghost" id="clear-all" type="button">Clear all</button>
+          </div>
+          <div id="task-list" class="task-list">
+            <div class="empty-state" id="empty-state">
+              <p>No tasks yet.</p>
+              <p>Add one using the form to start planning.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
